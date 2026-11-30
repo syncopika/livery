@@ -248,6 +248,7 @@ function importModel(){
         //initiate file choosing after button click
         let input = document.createElement('input');
         input.type = 'file';
+        input.accept = '.gltf, .glb';
         input.addEventListener('change', getFile, false);
         input.click();
     }
@@ -666,7 +667,7 @@ document.getElementById('lockRotation').addEventListener('click', (evt) => {
 
 // useful for debugging the symmetrical drawing logic
 function addMarker(worldPos, color){
-  const sphereGeometry = new THREE.SphereGeometry(0.2, 32, 16);
+  const sphereGeometry = new THREE.SphereGeometry(0.05, 32, 16);
   const sphereMaterial = new THREE.MeshPhongMaterial({color: color || 0x0000ff});
   const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
   scene.add(sphere);
@@ -738,9 +739,8 @@ function addClickModelDraw(ptrEvt, dragging){
             // position 2nd raycaster away but towards symmetric point, then hit the symmetric point so we can get its uv
             const symmetricIntersectedPointWorld = symmetricIntersectedPoint;
             
-            // then clone the intersected point and move it away so we can be sure the raycaster will hit it
-            // this will be the secondary raycaster's origin
-            const raycasterOrigin = symmetricIntersectedPointWorld.clone().multiplyScalar(2);
+            // then set the raycaster origin to where the camera is
+            const raycasterOrigin = camera.position.clone();
             
             //addMarker(raycasterOrigin, 'red');
             //addMarker(symmetricIntersectedPointWorld);
