@@ -92,15 +92,18 @@ let maskingLayerOn = false;
 document.getElementById('toggleMaskingLayer').addEventListener('click', () => {
     const maskingLayer = document.getElementById('maskingLayer');
     const liveryCanvas = document.getElementById('liveryCanvas');
+    const btn = document.getElementById('toggleMaskingLayer');
     
     if(maskingLayer.style.display === "none"){
         maskingLayer.style.display = "block";
         maskingLayer.style.zIndex = 5;
         liveryCanvas.style.opacity = 0.8;
+        btn.style.borderColor = 'rgb(0, 255, 0)';
     }else{
         maskingLayer.style.display = "none";
         liveryCanvas.style.opacity = 1;
         maskingLayer.style.zIndex = -1;
+        btn.style.borderColor = '';
     }
     
     maskingLayerOn = !maskingLayerOn;

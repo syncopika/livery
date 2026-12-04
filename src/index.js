@@ -739,8 +739,8 @@ function addClickModelDraw(ptrEvt, dragging){
             // position 2nd raycaster away but towards symmetric point, then hit the symmetric point so we can get its uv
             const symmetricIntersectedPointWorld = symmetricIntersectedPoint;
             
-            // then set the raycaster origin to where the camera is
-            const raycasterOrigin = camera.position.clone();
+            // then set the raycaster origin to where the camera would be when mirrored across the selected axis
+            const raycasterOrigin = camera.position.clone().reflect(midplaneAxis);
             
             //addMarker(raycasterOrigin, 'red');
             //addMarker(symmetricIntersectedPointWorld);

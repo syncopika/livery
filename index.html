@@ -2,8 +2,8 @@
 <html>
     <head>
         <title>livery customizer demo</title>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r120/three.min.js" integrity="sha512-kgjZw3xjgSUDy9lTU085y+UCVPz3lhxAtdOVkcO4O2dKl2VSBcNsQ9uMg/sXIM4SoOmCiYfyFO/n1/3GSXZtSg==" crossorigin="anonymous"></script>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2210 0 100 100%22><text y=%221.0em%22 font-size=%2280%22>👕</text></svg>">
+        <script src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r120/three.min.js' integrity='sha512-kgjZw3xjgSUDy9lTU085y+UCVPz3lhxAtdOVkcO4O2dKl2VSBcNsQ9uMg/sXIM4SoOmCiYfyFO/n1/3GSXZtSg==' crossorigin='anonymous'></script>
         <script src='src/GLTFLoader.js'></script>
         <script src='src/TrackballControls.js'></script>
         <script src='src/GLTFExporter.js'></script>
@@ -33,31 +33,41 @@
             box-sizing: border-box;
         }
         
-        .controls-off {
+        .controlsOff {
             width: 0;
             left: -300px;
             transition: 0.5s;
         }
         
-        .controls-on {
+        .controlsOn {
             left: 0;
             width: 15%;
             transition: 0.5s;
         }
         
-        .section-title {
+        .sectionTitle {
             font-weight: bold;
             text-align: center;
         }
-
-        #colorWheel {
-            display: block;
-            margin: 0 auto;
+        
+        .toggleControls {
+            background-color: transparent;
+            background: none;
+            border: none;
+        }
+        
+        .toggleControls:hover {
+            cursor: pointer;
         }
 
         .flex {
             display: flex;
             flex-flow: wrap;
+        }
+        
+        #colorWheel {
+            display: block;
+            margin: 0 auto;
         }
         
         #display {
@@ -100,6 +110,17 @@
             vertical-align: bottom;
         }
         
+        #imageFilterSection {
+            display: flex;
+            gap: 3px;
+            align-items: center;
+        }
+        
+        #updateModel {
+            display: block; 
+            margin: 12px auto 12px auto;
+        }
+        
         ul {
             padding: 0;
         }
@@ -124,131 +145,141 @@
     </style>
     
     <body>
-        <button class="icon toggleControls" style="position: fixed; z-index: 100;">
-            <i class="fa fa-bars"></i>
+        <button class='toggleControls' style='position: fixed; z-index: 100;'>
+            <!-- 'menu' from iconoir.com -->
+            <svg width='24px' height='24px' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg' color='#000000'><path d='M3 5H21' stroke='#000000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'></path><path d='M3 12H21' stroke='#000000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'></path><path d='M3 19H21' stroke='#000000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'></path></svg>
         </button>
         
         <div id='header'>
-            <h1> livery customizer <span><a href='https://github.com/syncopika/livery' target="_blank"> src </a></span></h1>
+            <h1> livery customizer <span><a href='https://github.com/syncopika/livery' target='_blank'> src </a></span></h1>
+            <p>for .gltf/.glb files with textures</p>
         </div>
         
-        <div id="controls" class="controls-off">
-            <button class="icon toggleControls">
-                <i class="fa fa-bars"></i>
+        <div id='controls' class='controlsOff'>
+            <button class='toggleControls'>
+                <!-- 'menu' from iconoir.com -->
+                <svg width='24px' height='24px' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg' color='#000000'><path d='M3 5H21' stroke='#000000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'></path><path d='M3 12H21' stroke='#000000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'></path><path d='M3 19H21' stroke='#000000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'></path></svg>
             </button>
             
-            <br />
-            <br />
+            <button id='updateModel'>update model</button>
+                
+            <hr />
             
-            <button id='updateModel' style='display: block; margin: 0 auto'>update model</button>
+            <!-- model controls -->
+            <section>
+                <p class='sectionTitle'> model controls </p>
                 
-            <hr />    
-                
-            <div>                
-                <!-- buttons specific to model -->
-                <p class="section-title"> model controls </p>
                 <label for='selectModel'> select model: </label>
                 <select id='selectModel'>
-                    <option value="f-16" selected>f-16</option>
-                    <option value="p-51">p-51</option>
-                    <option value="biplane">biplane</option>
-                    <option value="porsche">porsche</option>
-                    <option value="nissan-gtr">nissan gt-r</option>
-                    <option value="cow">cow</option>
-                    <option value="turtle">turtle</option>
+                    <option value='f-16' selected>f-16</option>
+                    <option value='p-51'>p-51</option>
+                    <option value='biplane'>biplane</option>
+                    <option value='porsche'>porsche</option>
+                    <option value='nissan-gtr'>nissan gt-r</option>
+                    <option value='cow'>cow</option>
+                    <option value='turtle'>turtle</option>
                 </select>
+                
                 <p id='currObjToEdit'></p>
+                
                 <ul id='toolbar'>
                     <li>
                         <button id='importModel' title='import model'>
-                            <img src="./icons/import_texture.svg" alt="import model">
-                        </button>
-                    </li>
-                    <li>
-                        <button id='selectMesh' title='select mesh to edit texture of'>
-                            <img src="./icons/select_mesh.svg" alt="select mesh to edit texture of">
-                        </button>
-                    </li>
-                    <li>
-                        <button id='lockRotation' title="lock trackball rotation">
-                            <img src="./icons/lock_rotation.svg" alt="lock trackball rotation">
-                        </button>
-                    </li>
-                    <li>
-                        <button id='drawOnModel' title='draw on the model with the brush'>
-                            <img src="./icons/pencil.svg" alt="draw on model">
-                        </button>
-                    </li>
-                    <li>
-                        <button id='selectMeshFace' title='click on the model to find the corresponding triangle on the texture'>
-                            <img src="./icons/select_mesh_face.svg" alt="select mesh face">
+                            <img src='./icons/import_texture.svg' alt='import model'>
                         </button>
                     </li>
                     <li>
                         <button id='exportModel' title='export model'>
-                            <img src="./icons/import_texture.svg" alt="export model" style="transform: rotate(180deg)">
+                            <img src='./icons/import_texture.svg' alt='export model' style='transform: rotate(180deg)'>
+                        </button>
+                    </li>
+                    <li>
+                        <button id='selectMesh' title='select mesh to edit texture of'>
+                            <img src='./icons/select_mesh.svg' alt='select mesh to edit texture of'>
+                        </button>
+                    </li>
+                    <li>
+                        <button id='lockRotation' title='lock trackball rotation'>
+                            <img src='./icons/lock_rotation.svg' alt='lock trackball rotation'>
+                        </button>
+                    </li>
+                    <li>
+                        <button id='drawOnModel' title='draw on the model with the brush'>
+                            <img src='./icons/pencil.svg' alt='draw on model'>
+                        </button>
+                    </li>
+                    <li>
+                        <button id='selectMeshFace' title='click on the model to find the corresponding triangle on the texture'>
+                            <img src='./icons/select_mesh_face.svg' alt='select mesh face'>
                         </button>
                     </li>
                 </ul>
                 
-                <label for="toggleWireframe">wireframe: </label> <input type="checkbox" id="toggleWireframe">
-                <label for="toggleShading">flat shading: </label> <input type="checkbox" id="toggleShading">
+                <label for='toggleWireframe'>wireframe: </label> <input type='checkbox' id='toggleWireframe'>
+                <label for='toggleShading'>flat shading: </label> <input type='checkbox' id='toggleShading'>
+            </section>
                 
-                <!-- buttons specific to texture -->
-                <hr />
-                <p class="section-title"> texture controls </p>
-                <label for='imageFilters'> filter: </label>
-                <select id='imageFilters'>
-                    <option value=""></option>
-                    <option value="invert">invert</option>
-                    <option value="mosaic">mosaic</option>
-                    <option value="saturate">saturate</option>
-                </select>
+            <hr />
+            
+            <!-- texture controls section -->
+            <section>
+                <p class='sectionTitle'> texture controls </p>
                 <ul>
                     <li id='resetTexture'>
-                        <button title="reset texture">
-                            <img src="./icons/reset.svg" alt="reset texture">
+                        <button title='reset texture'>
+                            <img src='./icons/reset.svg' alt='reset texture'>
                         </button>
                     </li>
                     <li>
-                        <button id='pickColorFromTexture' title="pick a pixel's color from the texture canvas">
-                            <img src="./icons/eye_dropper.svg" alt="texture color picker">
+                        <button id='pickColorFromTexture' title='pick a pixel's color from the texture canvas'>
+                            <img src='./icons/eye_dropper.svg' alt='texture color picker'>
                         </button>
                     </li>
                     <li>
-                        <button id='toggleMaskingLayer' title="toggle masking layer">
-                            <img src="./icons/mask.svg" alt="toggle masking layer">
+                        <button id='toggleMaskingLayer' title='toggle masking layer'>
+                            <img src='./icons/mask.svg' alt='toggle masking layer'>
                         </button>
                     </li>
                     <li>
-                        <button id='applyMaskingLayer' title="apply masking layer">
-                            <img src="./icons/mask-apply.svg" alt="apply masking layer">
+                        <button id='applyMaskingLayer' title='apply masking layer'>
+                            <img src='./icons/mask-apply.svg' alt='apply masking layer'>
                         </button>
                     </li>
                     <li>
-                        <button id='clearMaskingLayer' title="clear masking layer">
-                            <img src="./icons/mask-clear.svg" alt="clear masking layer">
+                        <button id='clearMaskingLayer' title='clear masking layer'>
+                            <img src='./icons/mask-clear.svg' alt='clear masking layer'>
                         </button>
                     </li>
                     <li>
                         <button id='importTexture' title='import texture'>
-                            <img src="./icons/import_texture.svg" alt="import texture">
+                            <img src='./icons/import_texture.svg' alt='import texture'>
                         </button>
                     </li>
                     <li>
                         <button id='exportTexture' title='export texture'>
-                            <img src="./icons/import_texture.svg" alt="export texture" style="transform: rotate(180deg)">
+                            <img src='./icons/import_texture.svg' alt='export texture' style='transform: rotate(180deg)'>
                         </button>
                     </li>
                 </ul>
                 
-                <!-- on-model drawing options section -->
-                <hr />
-                <p class="section-title"> on-model drawing options </p>
+                <div id='imageFilterSection'>
+                  <label for='imageFilters'> filter: </label>
+                  <select id='imageFilters'>
+                      <option value='invert'>invert</option>
+                      <option value='mosaic'>mosaic</option>
+                      <option value='saturate'>saturate</option>
+                  </select>
+                  <button id='imageFiltersBtn'>apply</button>
+                </div>
+            </section>
+            
+            <hr />
+            
+            <!-- on-model drawing options section -->
+            <section>
+                <p class='sectionTitle'> on-model drawing options </p>
                 <label for='enableSymmetricalDrawing' />enable symmetrical drawing: </label>
                 <input id='enableSymmetricalDrawing' type='checkbox' />
-                
-                <br /><br />
                 
                 <div>
                     <label for='symmetricalDrawingXAxis'>mirror x-axis: </label>
@@ -264,64 +295,70 @@
                     <label for='symmetricalDrawingZAxis'>mirror z-axis: </label>
                     <input type='radio' id='symmetricalDrawingZAxis' name='symmetricalDrawing' value='z'/>
                 </div>
+            </section>
+            
+            <hr />
+            
+            <!-- brush section -->
+            <section>
+                <p class='sectionTitle'> brush controls </p>
                 
-                <!-- brush section -->
-                <hr />
-                <p class="section-title"> brush controls </p>
-                <span>size: </span>
-                <input id='brushSize' type="range" min="1" max="20" value="3" name="brushSize"/>
-                <label for='brushSize' id="currBrushSize">3</label>
+                <div>
+                    <span>size: </span>
+                    <input id='brushSize' type='range' min='1' max='20' value='3' name='brushSize'/>
+                    <label for='brushSize' id='currBrushSize'>3</label>
+                </div>
                 
-                <br /><br />
-                
-                <label for='colorInput'>pen color: </label>
-                <input id='colorInput' name="colorInput" type="text" value="rgba(0,0,0,255)"/>
-                
-                <br /><br />
+                <div>
+                    <label for='colorInput'>pen color: </label>
+                    <input id='colorInput' name='colorInput' type='text' value='rgba(0,0,0,255)'/>
+                </div>
 
-                <label for='bgColorInput'>background color: </label>
-                <input id='bgColorInput' name="bgColorInput" type="text" value="rgb(255,255,255)"/>
-
-                <br />
+                <div>
+                    <label for='bgColorInput'>background color: </label>
+                    <input id='bgColorInput' name='bgColorInput' type='text' value='rgb(255,255,255)'/>
+                </div>
                 
                 <p id='colorPickedfromTexture'>picked texture color goes here</p>
-
-                <br />
                 
-                <div id="colorWheelContainer"></div>
+                <div id='colorWheelContainer'></div>
+            </section>
+            
+            <hr />
+            
+             <!-- lighting control section -->
+            <section>
+                <p class='sectionTitle'> directional light control </p>
                 
+                <div>
+                    <label for='dirLightX'>x pos:</label>
+                    <input id='dirLightX' type='range' max='100' min='-100' value='0' step='1'></input>
+                    <label id='dirLightXVal'>0</label>
+                </div>
                 
-                <!-- lighting control -->
-                <hr />
-                <p class="section-title"> directional light control </p>
-                <label for='dirLightX'>x pos: </label>
-                <input id='dirLightX' type="range" max="100" min="-100" value="0" step="1"></input>
-                <label id='dirLightXVal'>0</label>
+                <div>
+                    <label for='dirLightY'>y pos:</label>
+                    <input id='dirLightY' type='range' max='100' min='-100' value='100' step='1'></input>
+                    <label id='dirLightYVal'>100</label>
+                </div>
                 
-                <br />
+                <div>
+                    <label for='dirLightZ'>z pos:</label>
+                    <input id='dirLightZ' type='range' max='100' min='-100' value='-10' step='1'></input>
+                    <label id='dirLightZVal'>-10</label>
+                </div>
                 
-                <label for='dirLightY'>y pos: </label>
-                <input id='dirLightY' type="range" max="100" min="-100" value="100" step="1"></input>
-                <label id='dirLightYVal'>100</label>
-                
-                <br />
-                
-                <label for='dirLightZ'>z pos: </label>
-                <input id='dirLightZ' type="range" max="100" min="-100" value="-10" step="1"></input>
-                <label id='dirLightZVal'>-10</label>
-                
-                <br />
-                
-                <label for='dirLightIntensity'>intensity: </label>
-                <input id='dirLightIntensity' type="range" max="3" min="0.1" value="1" step="0.1"></input>
-                <label id='dirLightIntensityVal'>1</label>
-                
-            </div>
+                <div>
+                    <label for='dirLightIntensity'>intensity:</label>
+                    <input id='dirLightIntensity' type='range' max='3' min='0.1' value='1' step='0.1'></input>
+                    <label id='dirLightIntensityVal'>1</label>
+                </div>
+            </section>
         </div>
         
         <div class='flex'>
             <div id='display'>
-                <canvas id="modelCanvas"></canvas>
+                <canvas id='modelCanvas'></canvas>
             </div>
             <div id='editArea'>
                 <div id='liveryDisplay'>
@@ -343,9 +380,9 @@
                 controlsOn = !controlsOn;
                 const controls = document.getElementById('controls');
                 if(controlsOn){
-                    controls.className = "controls-on";
+                    controls.className = 'controlsOn';
                 }else{
-                    controls.className = "controls-off";
+                    controls.className = 'controlsOff';
                 }
             });
         });

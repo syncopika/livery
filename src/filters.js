@@ -75,16 +75,15 @@ function saturate(pixels){
     return pixels;
 }
 
-document.getElementById('imageFilters').addEventListener('change', (evt) => {
-    if(evt.target.value === "") return;
+document.getElementById('imageFiltersBtn').addEventListener('click', (evt) => {
+    const selectedFilter = document.getElementById('imageFilters').value;
     
-    const filterName = evt.target.value;
     const canvas = document.getElementById('liveryCanvas');
     const ctx = canvas.getContext('2d');
     const pixelData = ctx.getImageData(0, 0, canvas.width, canvas.height);
     
     let filteredData = pixelData;
-    switch(filterName){
+    switch(selectedFilter){
         case 'invert':
             filteredData = invertColor(pixelData);
             break;
