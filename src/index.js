@@ -867,41 +867,41 @@ document.getElementById('maskingLayerHowTo').addEventListener('click', () => {
 
 
 function hexToInt(hexStr){
-	const map = {
-    'a': 10,
-    'b': 11,
-    'c': 12,
-    'd': 13,
-    'e': 14,
-    'f': 15,
-	};
+    const map = {
+      'a': 10,
+      'b': 11,
+      'c': 12,
+      'd': 13,
+      'e': 14,
+      'f': 15,
+    };
 
-  let total = 0;
-  let factor = 1;
-	for(let i = hexStr.length - 1; i >= 0; i--){
-		const num = map[hexStr[i]] ? parseInt(map[hexStr[i]]) : parseInt(hexStr[i]);
-    total += (num * factor);
-    factor *= 16;
-	}
-  
-  return total;
+    let total = 0;
+    let factor = 1;
+    for(let i = hexStr.length - 1; i >= 0; i--){
+        const num = map[hexStr[i]] ? parseInt(map[hexStr[i]]) : parseInt(hexStr[i]);
+        total += (num * factor);
+        factor *= 16;
+    }
+    
+    return total;
 }
 
 document.getElementById('colorPicker').addEventListener('change', (evt) => {  
-  // convert selected hex color from color picker to rgb()
-  const hexColor = evt.target.value.substring(1); // cut out the #
-  
-  const channelVals = [];
-  for(let i = 0; i <= hexColor.length - 2; i += 2){
-    const channelVal = hexToInt(hexColor.substring(i, i+2));
-    channelVals.push(channelVal);
-  }
-  
-  const result = 'rgb(' + channelVals.join(',') + ')';
-  
-  const colorInput = document.getElementById('colorInput');
-  colorInput.value = result;
-  colorInput.style.border = `3px solid ${result}`;
+    // convert selected hex color from color picker to rgb()
+    const hexColor = evt.target.value.substring(1); // cut out the #
+    
+    const channelVals = [];
+    for(let i = 0; i <= hexColor.length - 2; i += 2){
+        const channelVal = hexToInt(hexColor.substring(i, i+2));
+        channelVals.push(channelVal);
+    }
+    
+    const result = 'rgb(' + channelVals.join(',') + ')';
+    
+    const colorInput = document.getElementById('colorInput');
+    colorInput.value = result;
+    colorInput.style.border = `3px solid ${result}`;
 });
 
 // handle gltf exporting
