@@ -11,7 +11,7 @@ let currTexture = null;
 const loader = new THREE.GLTFLoader();
 const textureLoader = new THREE.TextureLoader();
 
-const container = document.getElementById("modelCanvas");
+const container = document.getElementById('modelCanvas');
 const renderer = new THREE.WebGLRenderer({antialias: true, canvas: container});
 const fov = 60;
 const camera = new THREE.PerspectiveCamera(fov, container.clientWidth / container.clientHeight, 0.01, 1000);
@@ -53,7 +53,6 @@ update();
 
 function processGltf(name){
     return function(gltf){
-        
         clearLiveryCanvas();
         
         currMeshes = {};
@@ -71,7 +70,7 @@ function processGltf(name){
         controls.target = new THREE.Vector3(0, 0, 0);
 
         gltf.scene.traverse((child) => {
-            if(child.type === "Mesh" || child.type === "SkinnedMesh"){
+            if(child.type === 'Mesh' || child.type === 'SkinnedMesh'){
                 currMeshes[child.name] = {mesh: null, texture: null};
                 
                 // get the embedded texture and display in canvas
@@ -87,12 +86,12 @@ function processGltf(name){
                     canvas.height = texture.height;
                     canvas.getContext('2d').drawImage(texture, 0, 0);
                     
-                    const mask = document.getElementById("maskingLayer");
+                    const mask = document.getElementById('maskingLayer');
                     mask.height = canvas.height;
                     mask.width = canvas.width;
                     setupMaskingLayer();
 
-                    const meshFace = document.getElementById("meshFaceLayer");
+                    const meshFace = document.getElementById('meshFaceLayer');
                     meshFace.height = canvas.height;
                     meshFace.width = canvas.width;
                     setupMeshFaceLayer();
@@ -138,8 +137,8 @@ function processGltf(name){
                 processMesh(obj);
                 
             }else if(
-                child.type === "Object3D" && 
-                (child.name.includes("Armature") || child.name.includes("Bone"))
+                child.type === 'Object3D' && 
+                (child.name.includes('Armature') || child.name.includes('Bone'))
             ){
                 const obj3d = new THREE.Object3D();
                 obj3d.position.copy(child.position);
@@ -262,11 +261,11 @@ function importModel(){
         }
         
         reader.onload = function(evt){
-            const gltfText = evt.target.result;
-            loader.parse(gltfText, '', processGltf(file.name), (err) => console.log(err)); 
+            const arrayBuffer = evt.target.result; // needs to be array buffer to support .glb files also
+            loader.parse(arrayBuffer, '', processGltf(file.name), (err) => console.log(err)); 
         }
         
-        reader.readAsText(file);
+        reader.readAsArrayBuffer(file);
     }
 }
 document.getElementById('importModel').addEventListener('click', importModel);
@@ -288,19 +287,19 @@ function importTexture(){
         const reader = new FileReader();
         const file = e.target.files[0];
         if(!file.type.match(/image.*/)){
-            console.log("not a valid image");
+            console.log('not a valid image');
             return;
         }
         img.onload = () => {
-            const canvas = document.getElementById("liveryCanvas");
-            const context = canvas.getContext("2d");
+            const canvas = document.getElementById('liveryCanvas');
+            const context = canvas.getContext('2d');
             const height = canvas.height;
             const width = canvas.width;
             context.drawImage(img, 0, 0, width, height);
             
             currTexture = img;
 
-            const mask = document.getElementById("maskingLayer");
+            const mask = document.getElementById('maskingLayer');
             mask.height = canvas.height;
             mask.width = canvas.width;
             
@@ -314,18 +313,18 @@ function importTexture(){
         reader.readAsDataURL(file);
     }
 }
-document.getElementById("importTexture").addEventListener('click', () => {
+document.getElementById('importTexture').addEventListener('click', () => {
     importTexture();
 });
 
 function exportTexture(){
-    const canvas = document.getElementById("liveryCanvas");
+    const canvas = document.getElementById('liveryCanvas');
     canvas.toBlob((blob) => {
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
         
-        const name = prompt("please enter a name for the file");
+        const name = prompt('please enter a name for the file');
         if(name === null) {
             return;
         }else{
@@ -335,7 +334,7 @@ function exportTexture(){
         }
     });
 }
-document.getElementById("exportTexture").addEventListener('click', () => {
+document.getElementById('exportTexture').addEventListener('click', () => {
     exportTexture();
 });
 
@@ -450,7 +449,7 @@ canvas.addEventListener('pointermove', brushMove);
 canvas.addEventListener('pointerleave', brushStop);
 
 document.getElementById('colorInput').addEventListener('change', (evt) => {
-    evt.target.style.border = '3px solid ' + evt.target.value;
+    evt.target.style.border = `3px solid ${evt.target.value}`;
 });
 
 document.getElementById('bgColorInput').addEventListener('change', (evt) => {
@@ -518,7 +517,7 @@ function getCoordsOnMouseClick(event){
     const posX = (x1 * target.width) / target.clientWidth;
     const posY = (y1 * target.height) / target.clientHeight;
 
-    const gl = target.getContext("webgl2"); // might be webgl in other browsers (not chrome)?
+    const gl = target.getContext('webgl2'); // might be webgl in other browsers (not chrome)?
     const x = (posX / gl.canvas.width) * 2 - 1;
     const y = (posY / gl.canvas.height) * -2 + 1;
     
@@ -528,13 +527,13 @@ function getCoordsOnMouseClick(event){
 function setupMeshFaceLayer(){
     const meshFaceLayer = document.getElementById('meshFaceLayer');
     
-    meshFaceLayer.style.position = "absolute";
+    meshFaceLayer.style.position = 'absolute';
     meshFaceLayer.style.top = 0;
     meshFaceLayer.style.left = 0;
-    meshFaceLayer.style.display = "none";
+    meshFaceLayer.style.display = 'none';
     
     const ctx = meshFaceLayer.getContext('2d');
-    ctx.fillStyle = "rgba(0, 0, 0, 0.1)";
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
     ctx.fillRect(0, 0, meshFaceLayer.width, meshFaceLayer.height);
 }
 
@@ -568,7 +567,7 @@ function getFaceMesh(e){
         uv3.fromBufferAttribute(uv, face.c);
 
         // convert uv coords to canvas coords for texture
-        const canvas = document.getElementById("liveryCanvas");
+        const canvas = document.getElementById('liveryCanvas');
         const canvasWidth = canvas.width;
         const canvasHeight = canvas.height;
         const t1 = {x: uv1.x * canvasWidth, y: uv1.y * canvasHeight};
@@ -656,11 +655,11 @@ document.getElementById('lockRotation').addEventListener('click', (evt) => {
     if(!canvasLocked){
         controls.noRotate = true;
         document.getElementById('lockRotation').style.borderColor = '#0f0';
-        //evt.target.textContent = "unlock rotation";
+        //evt.target.textContent = 'unlock rotation';
     }else{
         controls.noRotate = false;
         document.getElementById('lockRotation').style.borderColor = '';
-        //evt.target.textContent = "lock rotation";
+        //evt.target.textContent = 'lock rotation';
     }
     canvasLocked = !canvasLocked;
 });
@@ -725,7 +724,7 @@ function addClickModelDraw(ptrEvt, dragging){
         // handle symmetry if desired
         const symmetricalDrawingEnabled = document.getElementById('enableSymmetricalDrawing').checked;
         if(symmetricalDrawingEnabled){
-            const selectedAxisToMirror = document.querySelector('input[name="symmetricalDrawing"]:checked').value;
+            const selectedAxisToMirror = document.querySelector("input[name='symmetricalDrawing']:checked").value;
             let selectedAxis = new THREE.Vector3(1, 0, 0);
             if(selectedAxisToMirror === 'y'){
                 selectedAxis = new THREE.Vector3(0, 1, 0);
@@ -833,7 +832,6 @@ document.getElementById('drawOnModel').addEventListener('click', (evt) => {
 // allow toggle between smooth and flat shading
 document.getElementById('toggleShading').addEventListener('change', (evt) => {
     if(evt.target.checked){
-        console.log("flat shading");
         currModelTextureMesh.material.flatShading = true;
     }else{
         currModelTextureMesh.material.flatShading = false;
@@ -863,6 +861,49 @@ document.getElementById('dirLightIntensity').addEventListener('input', (evt) => 
     document.getElementById('dirLightIntensityVal').textContent = evt.target.value;
 });
 
+document.getElementById('maskingLayerHowTo').addEventListener('click', () => {
+    document.getElementById('maskingLayerInstructions').style.display = 'block';
+});
+
+
+function hexToInt(hexStr){
+	const map = {
+    'a': 10,
+    'b': 11,
+    'c': 12,
+    'd': 13,
+    'e': 14,
+    'f': 15,
+	};
+
+  let total = 0;
+  let factor = 1;
+	for(let i = hexStr.length - 1; i >= 0; i--){
+		const num = map[hexStr[i]] ? parseInt(map[hexStr[i]]) : parseInt(hexStr[i]);
+    total += (num * factor);
+    factor *= 16;
+	}
+  
+  return total;
+}
+
+document.getElementById('colorPicker').addEventListener('change', (evt) => {  
+  // convert selected hex color from color picker to rgb()
+  const hexColor = evt.target.value.substring(1); // cut out the #
+  
+  const channelVals = [];
+  for(let i = 0; i <= hexColor.length - 2; i += 2){
+    const channelVal = hexToInt(hexColor.substring(i, i+2));
+    channelVals.push(channelVal);
+  }
+  
+  const result = 'rgb(' + channelVals.join(',') + ')';
+  
+  const colorInput = document.getElementById('colorInput');
+  colorInput.value = result;
+  colorInput.style.border = `3px solid ${result}`;
+});
+
 // handle gltf exporting
 // https://github.com/mrdoob/three.js/blob/master/examples/misc_exporter_gltf.html
 const exporter = new THREE.GLTFExporter();
@@ -872,11 +913,11 @@ document.getElementById('exportModel').addEventListener('click', () => {
         function(gltf){
             const output = JSON.stringify(gltf, null, 2);
             
-            let filename = prompt("what would you like to name the file?");
+            let filename = prompt('what would you like to name the file?');
             if(!filename){
-                filename = "livery-output";
+                filename = 'livery-output';
             }
-            filename += ".gltf";
+            filename += '.gltf';
             
             const blob = new Blob([output], {type: 'application/octet-stream'});
             
@@ -886,7 +927,7 @@ document.getElementById('exportModel').addEventListener('click', () => {
             link.click();
         },
         function(err){
-            console.log("an error happened on export!");
+            console.log('an error happened on export!');
         },
         {}, // options
     );

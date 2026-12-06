@@ -13,26 +13,7 @@
         body {
             font-family: monospace;
         }
-        
-        #header {
-            text-align: center;
-            position: relative;
-            display: block;
-            padding: 0px 5px 5px 5px;
-        }
-        
-        #controls {
-            position: fixed;
-            top: 0;
-            border: 1px solid #000;
-            padding: 1%;
-            background-color: rgba(255, 255, 255, 0.98);
-            z-index: 100;
-            height: 100%;
-            overflow-y: auto;
-            box-sizing: border-box;
-        }
-        
+                
         .controlsOff {
             width: 0;
             left: -300px;
@@ -65,7 +46,26 @@
             flex-flow: wrap;
         }
         
-        #colorWheel {
+        #header {
+            text-align: center;
+            position: relative;
+            display: block;
+            padding: 0px 5px 5px 5px;
+        }
+        
+        #controls {
+            position: fixed;
+            top: 0;
+            border: 1px solid #000;
+            padding: 1%;
+            background-color: rgba(255, 255, 255, 0.98);
+            z-index: 100;
+            height: 100%;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+        
+        #colorPicker {
             display: block;
             margin: 0 auto;
         }
@@ -119,6 +119,30 @@
         #updateModel {
             display: block; 
             margin: 12px auto 12px auto;
+        }
+        
+        #brushSection > div {
+            margin: 5px;
+        }
+        
+        #maskingLayerInstructions {
+            display: none;
+        }
+        
+        #maskingLayerInstructions ol {
+            text-align: left;
+        }
+        
+        #maskingLayerInstructions li {
+            display: list-item;
+        }
+        
+        #maskingLayerHowTo {
+            color: blue;
+        }
+        
+        #maskingLayerHowTo:hover {
+            cursor: pointer;
         }
         
         ul {
@@ -262,6 +286,17 @@
                     </li>
                 </ul>
                 
+                <p id='maskingLayerHowTo'> how to use the masking layer? </p>
+                <modal-component id='maskingLayerInstructions'>
+                    <h2> how to use the masking layer </h2>
+                    <ol>
+                      <li> click on the 'toggle masking layer' button </li>
+                      <li> paste an image (e.g. via ctrl + v) and move it in to place. you can also rotate with your mouse clickwheel or scale via hitting the s key and moving your mouse to scale it </li>
+                      <li> when ready, click on the 'apply masking layer' button </li>
+                    </ol>
+                    <img src='./screenshots/29-08-2023_184917.gif' />
+                </modal-component>
+                
                 <div id='imageFilterSection'>
                   <label for='imageFilters'> filter: </label>
                   <select id='imageFilters'>
@@ -300,7 +335,7 @@
             <hr />
             
             <!-- brush section -->
-            <section>
+            <section id='brushSection'>
                 <p class='sectionTitle'> brush controls </p>
                 
                 <div>
@@ -321,7 +356,9 @@
                 
                 <p id='colorPickedfromTexture'>picked texture color goes here</p>
                 
-                <div id='colorWheelContainer'></div>
+                <div>
+                  <input type='color' id='colorPicker' value='#000000'>
+                </div>
             </section>
             
             <hr />
@@ -389,8 +426,8 @@
     </script>
     
     <script src='src/pasteImageUtils.js'></script>
-    <script src='src/colorPicker.js'></script>
     <script src='src/maskingCanvasUtils.js'></script>
+    <script src='src/modal.js'></script>
     <script src='src/filters.js'></script>
     <script src='src/index.js'></script>
 </html>
