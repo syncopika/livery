@@ -342,13 +342,29 @@ function updateModel(){
     // get image from canvas
     
     // create new texture from it
-    const newTexture = new THREE.CanvasTexture(document.getElementById('liveryCanvas'));
+    // note that we should always make a copy of the canvas to ensure we don't unintentionally
+    // share textures between multiple meshes in the scene since we're using only 1 canvas to edit textures
+    const currCanvas = document.getElementById('liveryCanvas');
+    const newCanvas = document.createElement('canvas');
+    
+    // make sure dimensions carry over!
+    newCanvas.height = currCanvas.height;
+    newCanvas.width = currCanvas.width;
+    
+    const newCtx = newCanvas.getContext('2d');
+    newCtx.drawImage(currCanvas, 0, 0);
+    const newTexture = new THREE.CanvasTexture(newCanvas);
     
     // update model with new texture
-    const oldTexture = currModelTextureMesh.material.map;
-
     newTexture.flipY = false;
     currModelTextureMesh.material.map = newTexture;
+    
+    // be sure to also update the mesh's texture with the new one so these changes will stick
+    // if moving between meshes
+    if(currMeshes[currModelTextureMesh.name]){
+        currMeshes[currModelTextureMesh.name].texture = newTexture.image;
+        console.log(currMeshes[currModelTextureMesh.name]);
+    }
 }
 document.getElementById('updateModel').addEventListener('click', (evt) => {
     updateModel();
@@ -634,7 +650,7 @@ function selectMesh(evt){
             currModelTextureMesh.material.wireframe = true;
             setTimeout(() => {
                 currModelTextureMesh.material.wireframe = false;
-            }, 1500);
+            }, 1000);
         }
     }
 }
