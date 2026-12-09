@@ -363,7 +363,6 @@ function updateModel(){
     // if moving between meshes
     if(currMeshes[currModelTextureMesh.name]){
         currMeshes[currModelTextureMesh.name].texture = newTexture.image;
-        console.log(currMeshes[currModelTextureMesh.name]);
     }
 }
 document.getElementById('updateModel').addEventListener('click', (evt) => {
@@ -881,6 +880,13 @@ document.getElementById('maskingLayerHowTo').addEventListener('click', () => {
     document.getElementById('maskingLayerInstructions').style.display = 'block';
 });
 
+document.getElementById('toggleShowOnlySelectedMesh').addEventListener('change', () => {
+    scene.children.forEach(c => {
+        if(c.type === 'Mesh' && c.name !== currModelTextureMesh.name){
+            c.visible = !c.visible;
+        }
+    });
+});
 
 function hexToInt(hexStr){
     const map = {
