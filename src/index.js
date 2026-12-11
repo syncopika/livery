@@ -266,6 +266,8 @@ function importModel(){
         }
         
         reader.readAsArrayBuffer(file);
+        
+        document.getElementById('toggleShowOnlySelectedMesh').checked = false;
     }
 }
 document.getElementById('importModel').addEventListener('click', importModel);
@@ -443,7 +445,7 @@ function stroke(){
         ctx.lineWidth = clickSize[i];
         ctx.strokeStyle = clickColor[i];
         ctx.beginPath();
-        
+
         if(clickDrag[i] && i){
             ctx.moveTo(clickX[i-1], clickY[i-1]);
         }else{
@@ -789,7 +791,17 @@ function strokeModelDraw(){
         ctx.strokeStyle = clickColor[i];
         ctx.beginPath();
         
-        if(clickDrag[i] && i){
+        // because a texture could be mapped in such a way that
+        // vertices that are physically close in 3d space are far apart
+        // in UV texture space, we need to consider the distance between
+        // the last point drawn and the current point. otherwise we risk
+        // unintentionally painting on random parts of the mesh when
+        // connecting the last drawn and current points.
+        const xDist = clickX[i] - clickX[i-1];
+        const yDist = clickY[i] - clickY[i-1];
+        const dist = Math.sqrt(xDist * xDist + yDist * yDist);
+        
+        if(clickDrag[i] && i && dist < 2.0){
             ctx.moveTo(clickX[i-1], clickY[i-1]);
         }else{
             // single dot
