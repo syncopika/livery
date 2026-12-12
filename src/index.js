@@ -801,7 +801,7 @@ function strokeModelDraw(){
         const yDist = clickY[i] - clickY[i-1];
         const dist = Math.sqrt(xDist * xDist + yDist * yDist);
         
-        if(clickDrag[i] && i && dist < 2.0){
+        if(clickDrag[i] && dist < 2.0){
             ctx.moveTo(clickX[i-1], clickY[i-1]);
         }else{
             // single dot
@@ -816,7 +816,11 @@ function strokeModelDraw(){
         if(symmetricalDrawingEnabled){
             ctx.beginPath();
             
-            if(symClickDrag[i] && i){
+            const xDist = symClickX[i] - symClickX[i-1];
+            const yDist = symClickY[i] - symClickY[i-1];
+            const dist = Math.sqrt(xDist * xDist + yDist * yDist);
+            
+            if(symClickDrag[i] && dist < 2.0){
                 ctx.moveTo(symClickX[i-1], symClickY[i-1]);
             }else{
                 ctx.moveTo(symClickX[i], symClickY[i]+1);
